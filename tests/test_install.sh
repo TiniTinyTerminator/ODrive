@@ -20,7 +20,7 @@ skip() { SKIP=$((SKIP+1)); echo "  skip $1"; }
 fresh() {
   export HOME="$S/home"; rm -rf -- "${S:?}/home" "${S:?}/stubs" "${S:?}/other"
   mkdir -p "$HOME" "$S/stubs" "$S/other"
-  printf '#!/bin/bash\necho "omarchy $*" >> %s/calls.log\n[[ "$1 $2" == "plugin list" ]] && echo "[]"\nexit 0\n' "$S" > "$S/stubs/omarchy"
+  printf '#!/bin/bash\necho "omarchy $*" >> %s/calls.log\nexit 0\n' "$S" > "$S/stubs/omarchy"
   printf '#!/bin/bash\necho "omarchy-shell $*" >> %s/calls.log\n' "$S" > "$S/stubs/omarchy-shell"
   chmod +x "$S/stubs/"*; : > "$S/calls.log"
   export PATH="$S/stubs:/usr/bin:/bin"
@@ -42,6 +42,12 @@ check "marker records every file" '[[ $(grep -cE "^[0-9a-f]{64}  " $P/.odrive-in
 check "no __pycache__ or tests shipped" '[[ -z $(find $P -name __pycache__) && ! -e $P/tests ]]'
 check "CLI linked" '[[ $(readlink $B) == $P/bin/odrive ]]'
 check "no staging leftovers" '[[ -z $(ls -A $HOME/.config/omarchy/plugins | grep "^\.") ]]'
+check "no-enable leaves bar alone" '! grep -q "omarchy bar" "$S/calls.log"'
+
+fresh
+bash "$REPO/install.sh" > "$S/out.log" 2>&1
+rc=$?
+check "default install uses idempotent bar placement" '[[ $rc == 0 ]] && grep -Fxq "omarchy bar put ttt.odrive --section right" "$S/calls.log"'
 
 echo "2. reinstall over an unchanged copy"
 rc=$(run); check "replaced" '[[ $rc == 0 && -f $P/.odrive-install ]]'

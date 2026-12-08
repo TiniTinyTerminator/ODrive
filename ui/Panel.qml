@@ -15,12 +15,12 @@ Panel {
 
   property string currentView: "drives" // "drives" | "add" | "settings"
 
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
-  readonly property color background: bar ? bar.background : Color.background
-  readonly property color urgent: bar ? bar.urgent : Color.urgent
+  readonly property color foreground: Color.popups.text
+  readonly property color background: Color.popups.background
+  readonly property color urgent: Color.urgent
   readonly property color accent: Color.accent
   readonly property color dim: Qt.darker(foreground, 1.55)
-  readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
+  readonly property string fontFamily: Style.font.family
 
   readonly property bool hasDrives: service.totalDrives > 0
   readonly property bool hasMounted: service.mountedDrives > 0
@@ -36,7 +36,7 @@ Panel {
     return "offline"
   }
   readonly property color statusColor: {
-    if (statusState === "error") return root.urgent
+    if (statusState === "error") return Color.bar.active
     if (statusState === "online") return statusOnline
     return statusOffline
   }

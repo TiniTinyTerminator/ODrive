@@ -37,7 +37,7 @@ ODrive is a native Omarchy desktop plugin and CLI tool that brings all your clou
 ## 🚀 Quick Start
 
 ### 1. Requirements
-- Omarchy Linux (v4.0+ Quattro)
+- Omarchy Linux 4.6 or later
 - `rclone` (`sudo pacman -S rclone`)
 - `fusermount3` (installed by default)
 

@@ -420,17 +420,9 @@ fi
 reload_shell
 
 if [[ "$ENABLE_BAR" == true ]] && command -v omarchy >/dev/null 2>&1; then
-  if omarchy plugin list --json 2>/dev/null | python3 -c '
-import json, sys
-plugins = json.load(sys.stdin)
-sys.exit(0 if any(p.get("id") == sys.argv[1] and p.get("enabled") for p in plugins) else 1)
-' "$PLUGIN_ID" 2>/dev/null; then
-    echo "ODrive is already enabled in the bar."
-  else
-    omarchy plugin enable "$PLUGIN_ID" right >/dev/null 2>&1 \
-      && echo "Added ODrive to the bar (right section)." \
-      || echo "Could not add widget automatically. Run: omarchy plugin enable $PLUGIN_ID right"
-  fi
+  omarchy bar put "$PLUGIN_ID" --section right >/dev/null 2>&1 \
+    && echo "ODrive is on the bar." \
+    || echo "Could not add widget automatically. Run: omarchy bar put $PLUGIN_ID --section right"
 fi
 
 case ":$PATH:" in
